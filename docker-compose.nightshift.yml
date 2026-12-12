@@ -13,7 +13,7 @@ services:
       - ./:/app
     environment:
       PORT: 3000
-    command: sh -c "yarn install && yarn dev --host 0.0.0.0 --port 3000 --base /"
+    command: sh -c "yarn install && yarn rimraf dist && ./node_modules/.bin/tsc && ./node_modules/.bin/vite build --base / && ./node_modules/.bin/vite preview --host 0.0.0.0 --port 3000 --strictPort --base /"
     depends_on:
       - api
 
