@@ -55,6 +55,7 @@ const App: React.FC = observer(() => {
       >
         <button
           type="submit"
+          aria-label="Add todo"
           className="p-1 bg-[#FC76A1] rounded-xl hover:opacity-70 transition-opacity"
         >
           <HiPlus className="text-2xl text-gray-900" />
@@ -72,17 +73,17 @@ const App: React.FC = observer(() => {
         />
       </form>
 
-      {tasks.length > 0 && (
-        <div>
-          <h2>Tasks - {tasks.length}</h2>
+      <div>
+        <h2>{tasks.length} left</h2>
 
+        {tasks.length > 0 && (
           <div className="flex flex-col mt-4 space-y-3">
             {tasks.map((todo) => (
               <TodoItem key={todo.id} todo={todo} />
             ))}
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {compelted.length > 0 && (
         <div className="mt-5">
@@ -171,6 +172,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
 
       <button
         onClick={handleDelete}
+        aria-label="Delete todo"
         className="transition-opacity duration-150 opacity-0 group-hover:opacity-100"
       >
         <HiOutlineTrash className="text-red-500" />

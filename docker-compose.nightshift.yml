@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: lireddit_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pgadmin # local only
+
+  web:
+    image: node:22-slim
+    working_dir: /app/client-static
+    volumes:
+      - ./:/app
+    environment:
+      PORT: 3000
+    command: sh -c "yarn install && yarn rimraf dist && ./node_modules/.bin/tsc && ./node_modules/.bin/vite build --base / && ./node_modules/.bin/vite preview --host 0.0.0.0 --port 3000 --strictPort --base /"
+    depends_on:
+      - api
+
+  api:
+    image: node:22-slim
+    working_dir: /app/server
+    volumes:
+      - ./:/app
+    environment:
+      DB_NAME: lireddit_dev
+      DB_USER: postgres
+      DB_PASSWORD: pgadmin
+      PORT: 5000
+      DB_HOST: db
+    command: sh -c "yarn install && yarn dev"
+    depends_on:
+      - db
